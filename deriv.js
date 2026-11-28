@@ -16,6 +16,8 @@ const FALLBACK = [
 // Turns Vela's timeframe ("1h", "15m", "60", "1d") into Deriv seconds
 function toGranularity(tf) {
   const s = String(tf).trim().toLowerCase();
+    if (s === 'd' || s === 'w') return 86400;
+  
   let sec = 60, m;
   if ((m = s.match(/^(\d+)$/))) sec = +m[1] * 60;
   else if ((m = s.match(/^(\d+)(s|m|h|d|w)$/))) {

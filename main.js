@@ -1,10 +1,10 @@
-import { Vela } from '@luxalgo/vela';
+import { VelaWorkspace } from '@luxalgo/vela/workspace';
 import { DerivProvider } from './deriv.js';
 
-// On-screen log so we can see what's happening
+// Hidden debug box: add ?debug to the page address to show it
 const box = document.createElement('pre');
-box.style.cssText = 'position:fixed;top:0;left:0;right:0;max-height:40%;overflow:auto;margin:0;padding:6px;font:11px monospace;color:#9fe;background:rgba(0,0,0,.75);z-index:99;white-space:pre-wrap;';
-document.body.appendChild(box);
+box.style.cssText = 'position:fixed;bottom:0;left:0;right:0;max-height:30%;overflow:auto;margin:0;padding:6px;font:11px monospace;color:#9fe;background:rgba(0,0,0,.75);z-index:99;white-space:pre-wrap;';
+if (location.search.includes('debug')) document.body.appendChild(box);
 const log = (m) => { box.textContent += m + '\n'; };
 window.addEventListener('error', (e) => log('ERROR: ' + e.message));
 window.addEventListener('unhandledrejection', (e) => log('REJECTED: ' + ((e.reason && e.reason.message) || e.reason)));
@@ -25,20 +25,17 @@ deriv.getBars = async (ticker, tf, range) => {
 };
 
 try {
-  log('starting');
-  const chart = new Vela('#chart', {
+  new VelaWorkspace('#chart', {
+    layout: false,
     symbol: 'DERIV:R_100',
-    timeframe: '1h',
+    timeframe: '60',
     bars: 20000,
-
+    live: true,
     theme: 'dark',
-    live: true
+    providers: { deriv: () => deriv },
+    persist: true
   });
-  chart.data.registerProvider('deriv', deriv);
-  log('provider registered');
-  await chart.ready();
-  log('chart ready');
-  chart.historyComplete().then(() => log('history complete'));
+  log('workspace started');
 } catch (e) {
   log('FATAL: ' + e.message);
 }
