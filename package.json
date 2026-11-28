@@ -1,0 +1,25 @@
+{
+  "name": "tradewatch-v2",
+  "version": "1.0.0",
+  "description": "A lightweight charting app for indices, forex, synthetic indices and metals. Created by ATROa",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/olakunle019/Tradewatch-V2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/olakunle019/Tradewatch-V2/issues"
+  },
+  "homepage": "https://github.com/olakunle019/Tradewatch-V2#readme",
+  "dependencies": {
+    "@luxalgo/vela": "^0.10.19",
+    "vite": "^8.4.0"
+  }
+}
